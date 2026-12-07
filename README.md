@@ -15,10 +15,10 @@ css/style.css
 js/data/experiments.js   실험 8개의 내용(목표, 준비물, 방법, 안전, 질문)
 js/gate/                 권한 허용 창(gate.js)과 브라우저별 해제 방법(help.js)
 js/frame/                실험 화면 공통 틀(frame.js)과 기록/CSV(records.js)
-js/sensors/              motion(가속도·자이로·축 보정), orientation(방위), media(카메라·마이크), audio, frame-sampler
+js/sensors/              motion(가속도·자이로·축 보정), orientation(방위), pointing(카메라가 향하는 방위·고도), media(카메라·마이크), audio, frame-sampler(밝기·노출 고정·사진)
 js/experiments/kit.js    실험 모듈 공통 도구(화면 조각, 이동평균, 구간 나누기, 동작 센서 구독)
-js/experiments/expN.js   실험별 측정·결과 화면(2단계: 1, 4, 5, 6, 7 / 3단계: 2)
-js/experiments/basic.js  [임시] 기본 측정 — 아직 전용 모듈이 없는 실험(3, 8)에 쓰임
+js/experiments/expN.js   실험별 측정·결과 화면(2단계: 1, 4, 5, 6, 7 / 3단계: 2 / 4단계: 3, 8)
+js/experiments/basic.js  [예비] 기본 측정 — 전용 모듈을 불러오지 못할 때만 쓰임(지금은 모든 실험에 전용 모듈이 있음)
 js/lib/                  공통 도구(dom, device, storage, qr, chart, spectrogram, csv, wakelock, entry, ui, icons)
 js/pages/                페이지별 시작 코드
 ```
@@ -57,8 +57,8 @@ git push -u origin main
 
 1. 사이트 골격, 실험 목록, QR 화면, 실험 페이지 공통 틀, 권한 허용 창, 센서 점검 페이지 ✓
 2. 동작 센서 실험(1, 4, 5, 6, 7) ✓
-3. 마이크 실험(2) ← **지금**
-4. 카메라 실험(3, 8)
+3. 마이크 실험(2) ✓
+4. 카메라 실험(3, 8) ← **지금**
 5. 실제 폰 점검표와 교사용 수업 안내 페이지
 
 실험별 전용 모듈은 `js/experiments/expN.js`로 만들고 `js/pages/exp.js`의 `MODULES`에 등록한다.

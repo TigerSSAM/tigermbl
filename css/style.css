@@ -594,3 +594,56 @@ details.settings > summary::marker { color: var(--muted); }
 .pat-row .input { width: 6.5em; }
 .tips { margin: 10px 0 0; padding-left: 1.2em; }
 .tips li + li { margin-top: 2px; }
+
+/* ---------- 4단계: 카메라 실험(확산, 달) ---------- */
+.controls.one { grid-template-columns: 1fr; }
+.cam video { pointer-events: none; }
+.cam .roi.edit { pointer-events: auto; touch-action: none; cursor: move; background: rgba(255, 212, 0, .08); }
+.cam .roi.edit.locked { cursor: default; border-style: dashed; }
+.roi-handle {
+  position: absolute; right: -14px; bottom: -14px; width: 28px; height: 28px; border-radius: 50%;
+  background: #ffd400; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .45); cursor: nwse-resize; touch-action: none;
+}
+.roi.locked .roi-handle { display: none; }
+.section > .seg { margin-top: 12px; }
+.crosshair { position: absolute; inset: 0; pointer-events: none; }
+.crosshair i { position: absolute; left: 50%; top: 50%; display: block; }
+.crosshair .ch-h { width: 64px; height: 2px; margin: -1px 0 0 -32px; background: rgba(255, 70, 70, .95); box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
+.crosshair .ch-v { width: 2px; height: 64px; margin: -32px 0 0 -1px; background: rgba(255, 70, 70, .95); box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
+.crosshair .ch-o { width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 2px dashed rgba(255, 255, 255, .7); border-radius: 50%; }
+.moon-cam .crosshair .ch-o { width: auto; height: 30%; }
+.cam-readout {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; justify-content: space-between; gap: 8px;
+  color: #fff; font-weight: 800; font-size: .95rem; font-variant-numeric: tabular-nums; pointer-events: none;
+}
+.cam-readout span { background: rgba(0, 0, 0, .55); padding: 4px 8px; border-radius: 8px; }
+.big-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.big-pair .big-label { font-size: .85rem; min-height: 2.5em; display: flex; align-items: flex-end; justify-content: center; }
+.phase-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-2); margin-top: 6px; }
+.phase-chips .seg-btn { min-height: 40px; padding: 6px 4px; font-size: .92rem; }
+.phase-chips .seg-btn[aria-pressed="true"] { background: var(--primary); color: #fff; }
+.moon-list { display: grid; gap: 12px; margin-top: 8px; }
+.moon-card { display: grid; grid-template-columns: 84px 1fr; gap: 12px; align-items: start; }
+.moon-card + .moon-card { padding-top: 12px; border-top: 1px dashed var(--line); }
+.moon-thumb-wrap { width: 84px; height: 84px; }
+.moon-thumb { display: block; width: 84px; height: 84px; border-radius: 12px; object-fit: cover; background: #1b2333; }
+.moon-none { display: grid; place-items: center; color: #c9cfdb; font-size: .8rem; }
+.moon-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.moon-info b { font-weight: 800; }
+.moon-info span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.moon-photo { display: block; width: 100%; max-height: 60vh; object-fit: contain; border-radius: 12px; background: #111; }
+.sky-wrap { margin-top: 8px; }
+.sky { display: block; width: 100%; height: auto; font-family: inherit; }
+.sky-bg { fill: #16213a; }
+.sky-grid { stroke: rgba(255, 255, 255, .16); stroke-width: 1; }
+.sky-grid.main { stroke: rgba(255, 255, 255, .3); }
+.sky-horizon { stroke: #7a8599; stroke-width: 2; }
+.sky-hlab { fill: #c9cfdb; font-size: 10px; text-anchor: end; }
+.sky-ylab { fill: var(--muted); font-size: 11px; text-anchor: end; }
+.sky-xlab { fill: var(--muted); font-size: 13px; font-weight: 700; text-anchor: middle; }
+.sky-xlab.main { fill: var(--text); font-weight: 800; }
+.sky-xdeg { fill: var(--muted); font-size: 10px; text-anchor: middle; }
+.sky-path { fill: none; stroke: rgba(255, 255, 255, .45); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.sky-ptlab { font-size: 11px; font-weight: 800; text-anchor: middle; paint-order: stroke; stroke: #16213a; stroke-width: 3px; }
+.moon-cam.portrait .crosshair .ch-o { width: 30%; height: auto; }
+.cam.fit { width: min(100%, calc(50vh * var(--ar, 1.3333))); margin-left: auto; margin-right: auto; }

@@ -10,6 +10,8 @@ let headingSource = null; // 'ios' | 'absolute' | null
 let heading = null;
 let headingAt = 0;
 let headingAccuracy = null;
+let abs = null; // 북쪽 기준 각도 { t, alpha, beta, gamma } (안드로이드: deviceorientationabsolute)
+let iosOffset = null; // iOS: 상대 alpha를 북쪽 기준으로 바꾸는 보정값(webkitCompassHeading으로 계산)
 
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
@@ -33,10 +35,16 @@ function onOrientation(e) {
     heading = h;
     headingAt = t;
     headingAccuracy = num(e.webkitCompassAccuracy);
+    // 폰이 너무 곧게 서 있지 않을 때 webkitCompassHeading = 360 − (북쪽 기준 alpha)
+    if (alpha != null && beta != null && Math.abs(beta) < 70) {
+      const off = wrap360(360 - h - alpha);
+      iosOffset = iosOffset == null ? off : wrap360(iosOffset + 0.2 * wrap180(off - iosOffset));
+    }
   } else if (e.absolute === true && alpha != null && headingSource !== 'ios') {
     headingSource = 'absolute';
     heading = (360 - alpha) % 360;
     headingAt = t;
+    abs = { t, alpha, beta, gamma };
   }
   lastAt = t;
   last = { t, alpha, beta, gamma };
@@ -51,6 +59,20 @@ function onAbsolute(e) {
   headingSource = 'absolute';
   heading = (360 - alpha) % 360;
   headingAt = performance.now();
+  abs = { t: headingAt, alpha, beta: num(e.beta), gamma: num(e.gamma) };
+}
+
+function wrap360(a) { return ((a % 360) + 360) % 360; }
+function wrap180(a) { return wrap360(a + 180) - 180; }
+
+// 북쪽 기준 alpha와 beta, gamma(1초 안에 들어온 값). 방위를 알 수 없으면 null
+export function absoluteAngles() {
+  const now = performance.now();
+  if (abs && now - abs.t < 1000 && abs.beta != null && abs.gamma != null) return { ...abs, source: 'absolute' };
+  if (iosOffset != null && last && now - last.t < 1000 && last.alpha != null && last.beta != null && last.gamma != null) {
+    return { t: last.t, alpha: wrap360(last.alpha + iosOffset), beta: last.beta, gamma: last.gamma, source: 'ios' };
+  }
+  return null;
 }
 
 function attach() {

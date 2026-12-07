@@ -10,10 +10,12 @@ import { ExperimentFrame } from '../frame/frame.js';
 const MODULES = {
   1: () => import('../experiments/exp1.js'),
   2: () => import('../experiments/exp2.js'),
+  3: () => import('../experiments/exp3.js'),
   4: () => import('../experiments/exp4.js'),
   5: () => import('../experiments/exp5.js'),
   6: () => import('../experiments/exp6.js'),
   7: () => import('../experiments/exp7.js'),
+  8: () => import('../experiments/exp8.js'),
 };
 
 const app = document.getElementById('app');
