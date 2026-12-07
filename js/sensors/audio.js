@@ -28,6 +28,20 @@ export class AudioMeter {
     return this.ctx ? this.ctx.sampleRate : 0;
   }
 
+  // 'running'이 아니면(전화, 다른 앱 소리 등으로 멈춤) 값이 들어오지 않는다.
+  get state() {
+    return this.ctx ? this.ctx.state : 'closed';
+  }
+
+  // 주파수별 세기(dBFS). 길이 fftSize/2, k번째 칸의 주파수 = k × sampleRate / fftSize
+  spectrum() {
+    if (!this.an) return null;
+    const n = this.an.frequencyBinCount;
+    if (!this.fbuf || this.fbuf.length !== n) this.fbuf = new Float32Array(n);
+    this.an.getFloatFrequencyData(this.fbuf);
+    return this.fbuf;
+  }
+
   // rms: 0~1, db: dBFS(0이 최대), index: 0~100 상댓값
   level() {
     if (!this.an) return null;
