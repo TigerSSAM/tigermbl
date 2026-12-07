@@ -10,9 +10,13 @@ index.html          첫 화면(실험 목록)
 qr.html?id=N        QR 화면 (id=check 이면 센서 점검 QR)
 exp.html?id=N       실험 페이지(폰 전용)
 check.html          센서 점검 페이지(폰 전용)
+teacher.html        교사용 수업 안내(성취기준, 지도 팁, 예상 결과, 문제 해결, 개인정보)
+checklist.html      실제 폰 점검표(아이폰 Safari, 갤럭시 크롬, 삼성 인터넷) — 결과는 그 기기에만 저장
 .nojekyll           GitHub Pages가 파일을 그대로 쓰게 함
 css/style.css
 js/data/experiments.js   실험 8개의 내용(목표, 준비물, 방법, 안전, 질문)
+js/data/teacher.js       교사용 안내 내용(성취기준 원문, 실험별 지도 팁·예상 결과·문제 해결)
+js/data/checklist.js     실제 폰 점검표 항목
 js/gate/                 권한 허용 창(gate.js)과 브라우저별 해제 방법(help.js)
 js/frame/                실험 화면 공통 틀(frame.js)과 기록/CSV(records.js)
 js/sensors/              motion(가속도·자이로·축 보정), orientation(방위), pointing(카메라가 향하는 방위·고도), media(카메라·마이크), audio, frame-sampler(밝기·노출 고정·사진)
@@ -58,8 +62,8 @@ git push -u origin main
 1. 사이트 골격, 실험 목록, QR 화면, 실험 페이지 공통 틀, 권한 허용 창, 센서 점검 페이지 ✓
 2. 동작 센서 실험(1, 4, 5, 6, 7) ✓
 3. 마이크 실험(2) ✓
-4. 카메라 실험(3, 8) ← **지금**
-5. 실제 폰 점검표와 교사용 수업 안내 페이지
+4. 카메라 실험(3, 8) ✓
+5. 실제 폰 점검표와 교사용 수업 안내 페이지 ← **지금**
 
 실험별 전용 모듈은 `js/experiments/expN.js`로 만들고 `js/pages/exp.js`의 `MODULES`에 등록한다.
 모듈 형식은 `js/frame/frame.js` 맨 위 주석에 있다.

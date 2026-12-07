@@ -647,3 +647,105 @@ details.settings > summary::marker { color: var(--muted); }
 .sky-ptlab { font-size: 11px; font-weight: 800; text-anchor: middle; paint-order: stroke; stroke: #16213a; stroke-width: 3px; }
 .moon-cam.portrait .crosshair .ch-o { width: 30%; height: auto; }
 .cam.fit { width: min(100%, calc(50vh * var(--ar, 1.3333))); margin-left: auto; margin-right: auto; }
+
+/* ---------- 5단계: 교사용 수업 안내, 실제 폰 점검표 ---------- */
+.print-only { display: none; }
+.doc-kicker { margin: 0 0 2px; font-size: .85rem; font-weight: 800; color: var(--primary); }
+.doc .site-header .row { align-self: center; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 4px; }
+.toc a {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line); color: var(--text); font-size: .9rem; font-weight: 700; text-decoration: none;
+}
+.toc a:hover { border-color: var(--primary); color: var(--primary); }
+.toc a.toc-exp { background: var(--primary-soft); border-color: transparent; color: var(--primary-ink); }
+.doc-sec { scroll-margin-top: 12px; }
+.doc-sec h4 { margin: 14px 0 6px; font-size: .98rem; font-weight: 800; }
+.doc-part { margin: 28px 0 0; font-size: 1.2rem; font-weight: 800; scroll-margin-top: 12px; }
+.doc-exp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.doc-exp-head h3 { margin: 2px 0 8px; font-size: 1.15rem; font-weight: 800; }
+.doc-kv { display: grid; grid-template-columns: 5.5em 1fr; gap: 6px 12px; margin: 12px 0 0; }
+.doc-kv dt { color: var(--muted); font-weight: 700; }
+.doc-kv dd { margin: 0; }
+.doc-kv .std { margin: 0; }
+.doc-kv .std + .std { margin-top: 4px; }
+.doc-kv .std b { color: var(--primary-ink); white-space: nowrap; }
+.qa { margin: 0; }
+.qa dt { font-weight: 800; }
+.qa dt::before { content: 'Q. '; color: var(--primary); }
+.qa dd { margin: 2px 0 10px; color: var(--muted); }
+.qa dd:last-child { margin-bottom: 0; }
+.doc-flow { counter-reset: none; }
+.doc-flow li b { display: inline-block; min-width: 5.5em; }
+.perm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 8px; }
+.perm-col { border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.perm-col h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 800; }
+.perm-block + .perm-block { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.perm-block ol { margin: 4px 0 0; padding-left: 1.3em; font-size: .92rem; }
+.perm-block p { margin: 4px 0 0; }
+@media (max-width: 560px) { .doc-kv { grid-template-columns: 1fr; gap: 2px; } .doc-kv dd { margin-bottom: 6px; } }
+
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.ck-sticky { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 6px; margin-top: 12px; }
+.ck-progress { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: 8px 2px 0; font-size: .92rem; color: var(--muted); }
+.ck-progress b { color: var(--text); }
+.ck-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ck-head h2 { margin: 0; font-size: 1.08rem; font-weight: 800; }
+.section ol.ck-list { list-style: none; padding: 0; margin: 8px 0 0; }
+.section .ck-list li + li { margin-top: 0; }
+.ck-item { display: grid; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line); }
+.ck-item:first-child { border-top: 0; }
+.ck-text { display: grid; gap: 2px; }
+.ck-text > span { font-weight: 600; }
+.ck-text small { color: var(--muted); }
+.ck-marks { display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 4px; }
+.mark-btn {
+  appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: inherit; font-size: .85rem; font-weight: 700;
+  min-height: 40px; padding: 4px 6px; border-radius: 10px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.mark-btn b { font-size: 1rem; }
+.mark-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 1px; }
+.mark-ok[aria-pressed="true"] { background: var(--ok-soft); border-color: var(--ok); color: var(--ok-ink); }
+.mark-part[aria-pressed="true"] { background: var(--warn-soft); border-color: #d99a00; color: var(--warn-ink); }
+.mark-fail[aria-pressed="true"] { background: var(--danger-soft); border-color: var(--danger); color: var(--danger-ink); }
+.mark-na[aria-pressed="true"] { background: var(--surface-2); border-color: var(--muted); color: var(--text); }
+.memo-btn { padding: 4px 10px; }
+.memo { padding: 8px 10px; font-size: 16px; }
+.guide-box { margin-top: 6px; padding: 8px 12px; border-radius: 10px; background: var(--surface-2); font-size: .92rem; }
+.guide-box summary { cursor: pointer; font-weight: 700; color: var(--primary-ink); }
+.guide-box p { margin: 6px 0 0; }
+.guide-box ol { margin: 4px 0 0; padding-left: 1.3em; }
+@media (min-width: 760px) {
+  .ck-item { grid-template-columns: 1fr minmax(330px, 40%); align-items: start; }
+  .memo-wrap { grid-column: 1 / -1; }
+}
+.mx { font-size: .85rem; }
+table.mx th, table.mx td { white-space: normal; vertical-align: top; padding: 6px 8px; }
+table.mx thead th { text-align: center; }
+table.mx tbody th { font-weight: 500; min-width: 11em; }
+.mx-sec, .ck-group { scroll-margin-top: 96px; }
+.mx-group th { background: var(--surface-2); font-weight: 800 !important; }
+.mx-info th { color: var(--muted); }
+.mx-info td { text-align: center; }
+.mx-cell { text-align: center; min-width: 5em; }
+.mx-sym { display: block; font-weight: 800; font-size: 1.05rem; }
+.mx-cell small { display: block; color: var(--muted); font-size: .78rem; text-align: left; }
+.mx-ok .mx-sym { color: var(--ok); }
+.mx-part .mx-sym { color: #b07d00; }
+.mx-fail .mx-sym { color: var(--danger); }
+
+@media print {
+  body { background: #fff; }
+  .no-print, .toast, .sheet-backdrop, .modal-backdrop { display: none !important; }
+  .print-only { display: block; }
+  .wrap { max-width: none; padding: 0; }
+  .section { border: 0; padding: 0; margin-top: 10px; box-shadow: none; break-inside: auto; }
+  .doc-exp { break-before: page; }
+  .site-header { padding-top: 0; }
+  .table-wrap { overflow: visible; }
+  .mx { font-size: 9.5pt; }
+  .mx tr { break-inside: avoid; }
+  .mx-cell { min-width: 0; border: 1px solid #bbb; }
+  a { color: inherit; text-decoration: none; }
+}
+.teacher-links { margin-bottom: 8px; } .teacher-links > span { font-weight: 800; color: var(--text); }

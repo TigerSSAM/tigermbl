@@ -5,8 +5,7 @@ import { browserKind } from '../lib/device.js';
 
 const NAME = { motion: '동작 센서', orientation: '동작 센서', camera: '카메라', mic: '마이크' };
 
-function guide(key, reason) {
-  const kind = browserKind();
+function guide(key, reason, kind = browserKind()) {
   const X = NAME[key];
   const isMotion = key === 'motion' || key === 'orientation';
   const RELOAD = '아래 [새로고침] 버튼을 눌러요.';
@@ -109,6 +108,11 @@ function guide(key, reason) {
         notes: [],
       };
   }
+}
+
+// 점검표에서 브라우저별 안내 문구를 비교할 때 쓴다
+export function guideFor(key, reason = 'denied', kind = browserKind()) {
+  return guide(key, reason, kind);
 }
 
 export function helpFor(key, reason) {

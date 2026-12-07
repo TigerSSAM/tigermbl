@@ -33,5 +33,9 @@ app.replaceChildren(
         h('div', { class: 'cards' }, list.map(card)));
     }),
     h('footer', { class: 'site-foot' },
+      h('nav', { class: 'row teacher-links', 'aria-label': '선생님용' },
+        h('span', null, '선생님용'),
+        h('a', { class: 'btn btn-sm', href: 'teacher.html' }, '수업 안내'),
+        h('a', { class: 'btn btn-sm', href: 'checklist.html' }, '실제 폰 점검표')),
       h('p', null, '이름, 소리, 사진은 어디에도 보내지 않아요. 측정 기록은 각자의 폰에만 저장돼요.'),
       h('p', null, '센서, 카메라, 마이크는 https 주소에서만 동작해요.'))));

@@ -173,7 +173,12 @@ export default function createExp3(ctx) {
     els.big.set(p == null ? '–' : fmt(p, 0));
     els.sub.textContent = `밝기 ${fmt(B[i], 0)} (0∼255)`;
     const tt = fmt(T[i], 1);
-    els.status.set(t50 != null ? `측정 중… ${tt}초 · 50%에 도달했어요(${fmt(t50, 1)}초). [정지]를 눌러도 돼요` : `측정 중… ${tt}초`, true);
+    let msg;
+    if (b0 == null) msg = `시작 밝기를 재는 중… 잉크는 아직 떨어뜨리지 마세요`;
+    else if (t50 != null) msg = `측정 중… ${tt}초 · 50%에 도달했어요(${fmt(t50, 1)}초). [정지]를 눌러도 돼요`;
+    else if (p == null || p > 95) msg = `${tt}초 · 이제 잉크를 떨어뜨리세요`;
+    else msg = `측정 중… ${tt}초`;
+    els.status.set(msg, true);
   });
 
   function condName() {
@@ -292,7 +297,7 @@ export default function createExp3(ctx) {
     els.result.replaceChildren();
     els.sub.textContent = '';
     showBig(false);
-    els.status.set('측정 영역을 맞추고 [시작]을 누른 뒤 잉크를 떨어뜨리세요.');
+    els.status.set('측정 영역을 맞추고 [시작]을 누르세요. "이제 잉크를 떨어뜨리세요"가 나오면 떨어뜨려요.');
   }
 
   return {
@@ -319,7 +324,7 @@ export default function createExp3(ctx) {
       if (!CONDS.includes(cond) && cond !== CUSTOM) cond = CONDS[0];
       els.big = bigBlock('측정 영역의 밝기', '0∼255');
       els.sub = h('p', { class: 'muted small', style: { textAlign: 'center', margin: '2px 0 0' } });
-      els.status = statusLine('측정 영역을 맞추고 [시작]을 누른 뒤 잉크를 떨어뜨리세요.');
+      els.status = statusLine('측정 영역을 맞추고 [시작]을 누르세요. "이제 잉크를 떨어뜨리세요"가 나오면 떨어뜨려요.');
       els.start = btn('시작', 'btn-primary', start);
       els.stop = btn('정지', 'btn-danger', () => stop('user'));
       els.reset = btn('초기화', '', reset);
