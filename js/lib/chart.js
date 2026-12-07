@@ -81,21 +81,36 @@ export class Chart {
           },
         },
       },
-      axes: [axis(o.xLabel, 40), axis(o.yLabel, 56)],
+      axes: [
+        { ...axis(o.xLabel, 40), ...(o.xValues ? { values: o.xValues } : {}) },
+        axis(o.yLabel, 56),
+      ],
       series: [
         { label: o.xLabel },
-        ...o.series.map((s, i) => ({
-          label: s.label,
-          stroke: s.color || PALETTE[i % PALETTE.length],
-          width: s.width || 2,
-          dash: s.dash,
-          spanGaps: true,
-          points: { show: false },
-        })),
+        ...o.series.map((s, i) => {
+          const color = s.color || PALETTE[i % PALETTE.length];
+          const ser = {
+            label: s.label,
+            stroke: color,
+            width: s.width || 2,
+            dash: s.dash,
+            spanGaps: s.spanGaps ?? true,
+            points: s.points ? { show: true, size: s.pointSize || 7, fill: color, stroke: color } : { show: false },
+          };
+          // 점만 찍기(봉우리 표시 등)
+          if (s.pointsOnly) {
+            ser.paths = () => null;
+            ser.points = { show: true, size: s.pointSize || 9, fill: color, stroke: '#fff', width: 1.5 };
+          }
+          return ser;
+        }),
       ],
       legend: { show: o.legend ?? o.series.length > 1, live: false },
       cursor: { drag: { x: false, y: false, setScale: false }, points: { show: false } },
-      hooks: { drawClear: [(u) => this._drawRegions(u)] },
+      hooks: {
+        drawClear: [(u) => this._drawRegions(u)],
+        draw: [(u) => this._drawHLines(u)], // 그래프 선 위에 그린다
+      },
     };
     this.el.replaceChildren();
     this.u = new uPlot(opts, this.data, this.el);
@@ -109,6 +124,8 @@ export class Chart {
 
   _xRange(min, max) {
     const o = this.o;
+    if (typeof o.xRange === 'function') return o.xRange(min, max);
+    if (Array.isArray(o.xRange)) return o.xRange;
     if (min == null || max == null || !Number.isFinite(min) || !Number.isFinite(max)) return [0, o.minSpan];
     if (o.windowSec > 0) {
       const hi = Math.max(max, o.windowSec);
@@ -133,6 +150,39 @@ export class Chart {
       ctx.fillRect(L, bbox.top, R - L, bbox.height);
     }
     ctx.restore();
+  }
+
+  // 가로 기준선: [{y, color, label, dash}] 또는 함수
+  _drawHLines(u) {
+    const lines = typeof this.o.hlines === 'function' ? this.o.hlines() : this.o.hlines;
+    if (!lines || !lines.length) return;
+    const { ctx, bbox } = u;
+    ctx.save();
+    for (const l of lines) {
+      if (l == null || !Number.isFinite(l.y)) continue;
+      const y = u.valToPos(l.y, 'y', true);
+      if (y < bbox.top || y > bbox.top + bbox.height) continue;
+      ctx.strokeStyle = l.color || '#e5484d';
+      ctx.lineWidth = 1.5 * (window.devicePixelRatio || 1);
+      ctx.setLineDash((l.dash || [6, 4]).map((d) => d * (window.devicePixelRatio || 1)));
+      ctx.beginPath();
+      ctx.moveTo(bbox.left, y);
+      ctx.lineTo(bbox.left + bbox.width, y);
+      ctx.stroke();
+      if (l.label) {
+        ctx.setLineDash([]);
+        ctx.fillStyle = l.color || '#e5484d';
+        ctx.font = `${11 * (window.devicePixelRatio || 1)}px system-ui, sans-serif`;
+        ctx.textAlign = 'right';
+        ctx.fillText(l.label, bbox.left + bbox.width - 4, y - 4);
+      }
+    }
+    ctx.restore();
+  }
+
+  // 축 범위를 다시 계산하게 한다(기준선이나 구간이 바뀌었을 때)
+  redraw() {
+    if (this.u) this.u.redraw(false);
   }
 
   // cols: [x[], y1[], y2[] ...] — 같은 배열에 값을 계속 쌓고 requestDraw()만 불러도 된다.

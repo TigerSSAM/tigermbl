@@ -8,7 +8,11 @@ import { ExperimentFrame } from '../frame/frame.js';
 
 // 실험별 전용 측정 모듈(2단계부터 하나씩 추가). 없으면 기본 측정 모듈을 쓴다.
 const MODULES = {
-  // 1: () => import('../experiments/exp1.js'),
+  1: () => import('../experiments/exp1.js'),
+  4: () => import('../experiments/exp4.js'),
+  5: () => import('../experiments/exp5.js'),
+  6: () => import('../experiments/exp6.js'),
+  7: () => import('../experiments/exp7.js'),
 };
 
 const app = document.getElementById('app');

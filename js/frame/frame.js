@@ -119,7 +119,7 @@ export class ExperimentFrame {
   _renderMeasureShell() {
     const groupInput = h('input', {
       class: 'input', id: 'group-name', type: 'text', maxlength: '40', autocomplete: 'off',
-      placeholder: '예) 3모둠 또는 김과학', value: store.getGroup(),
+      placeholder: '예) 3모둠 김과학', value: store.getGroup(),
       onInput: (ev) => store.setGroup(ev.target.value),
     });
     this.wakeBanner = h('div', { class: 'banner banner-warn', hidden: wake.supported },
@@ -127,11 +127,9 @@ export class ExperimentFrame {
       '이 브라우저는 화면 꺼짐 방지 기능을 지원하지 않아요.');
     this.measureBody = h('div', null, h('p', { class: 'empty' }, '측정 화면을 불러오는 중…'));
     append(this.panels.measure, [
-      h('div', { class: 'section' },
-        h('div', { class: 'field' },
-          h('label', { for: 'group-name' }, '모둠명 또는 이름 (선택)'),
-          groupInput,
-          h('small', null, '적으면 측정 기록과 CSV 파일에 함께 저장돼요. 이 폰에만 저장돼요.'))),
+      h('div', { class: 'group-bar' },
+        h('label', { for: 'group-name' }, '모둠/이름', h('small', null, '(선택)')),
+        groupInput),
       this.wakeBanner,
       this.measureBody,
     ]);
@@ -197,6 +195,7 @@ export class ExperimentFrame {
       group: () => store.getGroup(),
       records: () => store.listRecords(this.exp.id),
       save: (partial) => this.save(partial),
+      update: (id, patch) => this.update(id, patch),
       startSession: (opts) => this.startSession(opts),
       endSession: () => this.endSession(),
       showTab: (k) => this.showTab(k),
@@ -246,9 +245,18 @@ export class ExperimentFrame {
     return rec;
   }
 
+  update(id, patch) {
+    const rec = store.updateRecord(this.exp.id, id, patch);
+    if (rec && this.tab === 'result') this.refreshResult();
+    return rec;
+  }
+
   refreshResult() {
     const recs = store.listRecords(this.exp.id);
-    if (!this.selected) this.selected = new Set(recs.slice(-5).map((r) => r.id));
+    if (!this.selected) {
+      const def = (this.mod && this.mod.defaultSelect) ? this.mod.defaultSelect(recs) : recs.slice(-5);
+      this.selected = new Set(def.map((r) => r.id));
+    }
     for (const id of [...this.selected]) if (!recs.some((r) => r.id === id)) this.selected.delete(id);
     const sel = recs.filter((r) => this.selected.has(r.id));
     if (this._resultCleanup) { try { this._resultCleanup(); } catch { /* 무시 */ } }
@@ -308,7 +316,7 @@ export class ExperimentFrame {
       if (this.session === s && s.kinds.has(kind)) this.lost([kind]);
     });
     s.timer = setInterval(() => {
-      if (this.session !== s) return;
+      if (this.session !== s || document.hidden) return; // 다른 앱에 가 있는 동안은 센서가 쉬는 것이 정상
       const now = performance.now();
       const silent = (lastAt) => now - Math.max(lastAt || 0, s.t0) > LOST_AFTER_MS;
       const lost = [];
@@ -344,7 +352,10 @@ export class ExperimentFrame {
 
   // 다른 앱에 다녀왔을 때 카메라/마이크가 꺼져 있으면 권한 창을 다시 띄운다.
   _onVisible() {
-    if (document.visibilityState !== 'visible' || !this.entered || !this.gate || this.gate.isOpen || this.session) return;
+    if (document.visibilityState !== 'visible') return;
+    // 측정 중에 돌아왔다면 센서 값이 다시 들어올 때까지 3초를 기다려 준다.
+    if (this.session) { this.session.t0 = performance.now(); return; }
+    if (!this.entered || !this.gate || this.gate.isOpen) return;
     const need = this.exp.permissions.filter((k) => MEDIA.includes(k) && !media.isLive(k));
     if (need.length) this.lost(need);
   }

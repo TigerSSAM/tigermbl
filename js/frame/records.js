@@ -113,7 +113,7 @@ export function renderGenericResult(el, sel, recs) {
 }
 
 // ---- 기록 자세히 보기 ----
-export function renderRecordDetail(rec, recs) {
+export function renderRecordDetail(rec, recs, { regions = null, hlines = null, columns = null } = {}) {
   const charts = [];
   const body = h('div');
   const n = rowCount(rec);
@@ -123,7 +123,7 @@ export function renderRecordDetail(rec, recs) {
     body.append(h('dl', { class: 'kv section' },
       rec.summary.map((s) => [h('dt', null, s.name), h('dd', null, `${fmt(s.value, s.digits ?? 2)} ${s.unit || ''}`)])));
   }
-  const valueCols = (rec.columns || []).slice(1).filter((c) => Array.isArray(rec.data[c.key]));
+  const valueCols = (columns || (rec.columns || []).slice(1)).filter((c) => Array.isArray(rec.data[c.key]));
   if (valueCols.length && Array.isArray(rec.data.t)) {
     const chartEl = h('div');
     body.append(chartEl);
@@ -131,6 +131,8 @@ export function renderRecordDetail(rec, recs) {
       series: valueCols.map((c, i) => ({ label: c.name, color: PALETTE[i % PALETTE.length] })),
       yLabel: valueCols.length === 1 ? colHeader(valueCols[0]) : '',
       minSpan: 1,
+      regions,
+      hlines,
     });
     chart.setData([rec.data.t, ...valueCols.map((c) => rec.data[c.key])]);
     charts.push(chart);
